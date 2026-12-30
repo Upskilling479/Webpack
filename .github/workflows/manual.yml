@@ -18,14 +18,14 @@ jobs:
     steps:
       # ---------------- 1️⃣ Checkout ----------------
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.branch }}
           fetch-depth: 0
 
       # ---------------- 2️⃣ Frontend ----------------
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20.x'
 
@@ -39,7 +39,7 @@ jobs:
 
       # ---------------- 3️⃣ Backend ----------------
       - name: Setup .NET 8
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
 
