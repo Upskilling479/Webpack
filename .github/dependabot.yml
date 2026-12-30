@@ -12,6 +12,9 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
       yml-frontend-minor-patch:
         applies-to: version-updates
         patterns:
@@ -32,6 +35,9 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
       yml-dotnet-minor-patch:
         applies-to: version-updates
         patterns:
