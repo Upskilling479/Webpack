@@ -1,0 +1,52 @@
+# Save as .github/dependabot.yml
+version: 2
+
+updates:
+  # Frontend (React + Webpack)
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+    groups:
+      yml-frontend-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      yml-frontend-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Backend (.NET app and xUnit tests)
+  - package-ecosystem: "nuget"
+    directories:
+      - "/backend/OhioHealth"
+      - "/backend/Xunit.Tests"
+    schedule:
+      interval: "weekly"
+    groups:
+      yml-dotnet-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      yml-dotnet-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions used in .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      yml-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
